@@ -1,0 +1,6 @@
+Output number, Simulation time (s), Write time (s), Average write time (s)
+1, 0.00500000000000000, 1.470394168, 1.470394168
+2, 0.01000000000833333, 1.464442172, 1.46741817
+Output number, Simulation time (s), Write time (s), Average write time (s)
+1, 0.00500000000000000, 1.745851513, 1.745851513
+2, 0.01000000000833333, 1.750601012, 1.7482262625
