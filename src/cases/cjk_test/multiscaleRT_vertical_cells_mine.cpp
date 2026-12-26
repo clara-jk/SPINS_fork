@@ -138,8 +138,8 @@ class userControl : public BaseCase {
 		    return kappa_Tracer;
 		case FISH2:
 		    return kappa_Tracer;
-		case PASS:
-		    return kappa_Tracer;
+		//case PASS:
+		//    return kappa_Tracer;
 		case RHO:
 			return kappa_rho;
                 default:
@@ -243,10 +243,10 @@ class userControl : public BaseCase {
 				init_tracer_dump("rho",rho);
             } else {
 				// tracer configurations
-                dye1 = 0.5*(1+tanh((xx(kk)-0.8)/(.06)));
-                dye2 = 0.5*(1-tanh((xx(kk)-1.2)/(.06)))
+                dye1 = 0.5*(1+tanh((xx(ii)-0.8)/(.06)));
+                dye2 = 0.5*(1-tanh((xx(ii)-1.2)/(.06)));
                 //dye1 = 0.5*(1+tanh((zz(kk)-0.38)/0.06))+0*jj+0*kk;
-				//dye2 = 0.5*(1+tanh((zz(kk)-0.38)/0.06))+0*jj+0*kk;
+		//dye2 = 0.5*(1+tanh((zz(kk)-0.38)/0.06))+0*jj+0*kk;
                 // Important! if mapped, and t or s depends on z
                 // then (*zgrid)(ii,jj,kk), must be used instead of zz(kk)
                 // density configuration
