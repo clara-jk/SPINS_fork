@@ -24,6 +24,6 @@ t0 = time.process_time()
 plt.contour(x,z,fish1[:,fish1.shape[1]//2,:].transpose())
 t1 = time.process_time()
 print('time to plot: {0:1.2e}'.format(t1-t0))
-plt.savefig('test.pdf', format="pdf")
+plt.savefig('test.png', format="png")
 
 
