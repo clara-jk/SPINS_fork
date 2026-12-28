@@ -1,4 +1,4 @@
 The dump 'time' was:
-0.02
+120
 The dump index was:
-2
+12

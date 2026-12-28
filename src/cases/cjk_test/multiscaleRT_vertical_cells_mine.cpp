@@ -243,8 +243,8 @@ class userControl : public BaseCase {
 				init_tracer_dump("rho",rho);
             } else {
 				// tracer configurations
-                dye1 = 0.5*(1+tanh((xx(ii)-0.8)/(.06)));
-                dye2 = 0.5*(1-tanh((xx(ii)-1.2)/(.06)));
+                dye1 = 0.5*(1+tanh((zz(kk)-0.3)/(.06)));
+                dye2 = 0.5*(1-tanh((zz(kk)-0.2)/(.06)));
                 //dye1 = 0.5*(1+tanh((zz(kk)-0.38)/0.06))+0*jj+0*kk;
 		//dye2 = 0.5*(1+tanh((zz(kk)-0.38)/0.06))+0*jj+0*kk;
                 // Important! if mapped, and t or s depends on z
@@ -258,6 +258,14 @@ class userControl : public BaseCase {
             }
         }
 
+
+	// constants
+	double r_phyto = 0.3 * 1/(24*60*60);
+	double k_phyto = 108 * 1/(pow(10,6));
+	double R_max = 0.7 * 1/(24*60*60);
+	double a_pred = 5.7 * 1/(pow(10,6));
+	double gamma = 0.05;
+	double zoo_death = 0.012 * 1/(24*60*60);
         /* Forcing in the momentum equations */
         void forcing(double t, const DTArray & u, DTArray & u_f,
                 const DTArray & v, DTArray & v_f, const DTArray & w, DTArray & w_f,
@@ -266,8 +274,12 @@ class userControl : public BaseCase {
             v_f = -rot_f*u;
             w_f = -g*(*tracers[RHO]);
             *tracers_f[RHO] = 0;
-	    	*tracers_f[FISH1] = 0.1*(*tracers[FISH1])*(1-(*tracers[FISH1]))*tanh(*tracers[FISH1]/0.001);
-            *tracers_f[FISH2] = 0;
+	    *tracers_f[FISH1] = r_phyto*(*tracers[FISH1])*(1-(*tracers[FISH1])/k_phyto)
+		    		- R_max*(*tracers[FISH2])*(pow(*tracers[FISH1],2))/(pow(a_pred,2) + pow(*tracers[FISH1],2));
+	    *tracers_f[FISH2] = gamma*R_max*(*tracers[FISH2])*(pow(*tracers[FISH1],2))/(pow(a_pred,2) + pow(*tracers[FISH1],2))
+		    		- zoo_death*(*tracers[FISH2]);
+	    //*tracers_f[FISH1] = 0.1*(*tracers[FISH1])*(1-(*tracers[FISH1]))*tanh(*tracers[FISH1]/0.001);
+            //*tracers_f[FISH2] = 0;
         }
 
         /* Basic analysis: compute secondary variables, and save fields and diagnostics */
